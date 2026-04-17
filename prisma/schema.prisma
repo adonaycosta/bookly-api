@@ -1,0 +1,70 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  STAFF
+  CUSTOMER
+}
+
+model User {
+  id            String   @id
+  name          String
+  email         String   @unique
+  password_hash String
+  role          Role
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  customerAppointments Appointment[] @relation("CustomerAppointments")
+  staffAppointments    Appointment[] @relation("StaffAppointments")
+
+  @@map("users")
+}
+
+model Service {
+  id              String        @id
+  name            String
+  price           Float
+  durationMinutes Int           @map("duration_minutes")
+  active          Boolean       @default(true)
+  appointments    Appointment[]
+
+  @@map("services")
+}
+
+enum Status {
+  PENDING
+  CONFIRMED
+  CHECKED_IN
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+  RESCHEDULED
+}
+
+model Appointment {
+  id         String    @id
+  customerId String    @map("customer_id")
+  staffId    String    @map("staff_id")
+  serviceId  String    @map("service_id")
+  date       DateTime
+  status     Status
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime? @updatedAt @map("updated_at")
+
+  customer User    @relation("CustomerAppointments", fields: [customerId], references: [id])
+  staff    User    @relation("StaffAppointments", fields: [staffId], references: [id])
+  service  Service @relation(fields: [serviceId], references: [id])
+
+  @@map("appointments")
+}
