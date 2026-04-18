@@ -1,5 +1,46 @@
-node_modules
-# Keep environment variables out of version control
-.env
+# dependencies
+node_modules/
 
-/src/generated/prisma
+# env files
+.env
+.env.local
+.env.test
+.env.production
+
+# build output
+dist/
+build/
+coverage/
+
+# logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# prisma generated
+src/generated/prisma/
+prisma/dev.db
+prisma/dev.db-journal
+
+# turbo / cache
+.cache/
+.tmp/
+.temp/
+
+# test output
+coverage/
+
+# typescript
+*.tsbuildinfo
