@@ -8,9 +8,18 @@ export type User = {
   email: Email;
   passwordHash: string;
   role: Role;
+  createdAt: Date;
+};
+
+export type CreateUserData = {
+  id: string;
+  name: string;
+  email: Email;
+  passwordHash: string;
+  role: Role;
 };
 
 export interface UsersRepository {
-  create(user: User): Promise<User>;
+  create(user: CreateUserData): Promise<User>;
   findByEmail(email: string): Promise<User | null>;
 }

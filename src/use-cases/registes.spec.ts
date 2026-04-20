@@ -1,4 +1,4 @@
-import { FakeHasher } from "tests/repositories/fake-hasher.js";
+import { FakeHasher } from "tests/repositories/cryptography/fake-hasher.js";
 import { InMemoryUsersRepository } from "tests/repositories/in-memory-users-repositoy.js";
 import { InvalidFormatEmailError } from "@/value-objects/invalid-format-error.js";
 import { EmailAlreadyExistsError } from "./errors/email-already-exists-error.js";
@@ -7,13 +7,13 @@ import { RegisterUseCase } from "./register.js";
 
 describe("Register User Use Case", () => {
   let usersRepository: InMemoryUsersRepository;
-  let fakerHasher: FakeHasher;
+  let fakeHasher: FakeHasher;
   let sut: RegisterUseCase;
 
   beforeEach(() => {
-    fakerHasher = new FakeHasher();
+    fakeHasher = new FakeHasher();
     usersRepository = new InMemoryUsersRepository();
-    sut = new RegisterUseCase(usersRepository, fakerHasher);
+    sut = new RegisterUseCase(usersRepository, fakeHasher);
   });
 
   it("Should be able to register new user.", async () => {

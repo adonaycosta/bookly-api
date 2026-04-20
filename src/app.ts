@@ -7,7 +7,7 @@ import {
   validatorCompiler,
   ZodTypeProvider,
 } from "fastify-type-provider-zod";
-import { routes } from "./infra/routes.js";
+import { userRoutes } from "./infra/controllers/routes.js";
 
 export const app = fastify().withTypeProvider<ZodTypeProvider>();
 
@@ -28,4 +28,4 @@ app.register(scalar, {
   routePrefix: "/docs",
 });
 
-app.register(routes);
+app.register(userRoutes);

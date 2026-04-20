@@ -1,9 +1,10 @@
 import { randomUUID } from "node:crypto";
-import { BcryptHasher } from "@/repositories/bcrypt-hasher.js";
-import { User, UsersRepository } from "@/repositories/users-repository.js";
+import { FakeHasher } from "tests/repositories/cryptography/fake-hasher.js";
+import { CreateUserData, User, UsersRepository } from "@/repositories/users-repository.js";
 import { Email } from "@/value-objects/email.js";
 import { EmailAlreadyExistsError } from "./errors/email-already-exists-error.js";
 import { InvalidFormatNameError } from "./errors/invalid-format-name-error.js";
+import { InvalidFormatPasswordError } from "./errors/invalid-format-password-error.js";
 
 export type RegisterUseCaseRequest = {
   name: string;
@@ -18,7 +19,7 @@ export type RegisterUseCaseResponse = {
 export class RegisterUseCase {
   constructor(
     private usersRepository: UsersRepository,
-    private bcryptHasher: BcryptHasher,
+    private fakeHasher: FakeHasher,
   ) {}
 
   async execute({
@@ -36,9 +37,13 @@ export class RegisterUseCase {
       throw new InvalidFormatNameError();
     }
 
-    const passwordHash = await this.bcryptHasher.hash(password);
+    if (password.trim().length < 7) {
+      throw new InvalidFormatPasswordError();
+    }
 
-    const user: User = {
+    const passwordHash = await this.fakeHasher.hash(password);
+
+    const userData: CreateUserData = {
       id: randomUUID(),
       name,
       role: "CUSTOMER",
@@ -46,7 +51,7 @@ export class RegisterUseCase {
       passwordHash,
     };
 
-    await this.usersRepository.create(user);
+    const user = await this.usersRepository.create(userData);
 
     return {
       user,
