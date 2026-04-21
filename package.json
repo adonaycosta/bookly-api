@@ -8,6 +8,7 @@
     "start:dev": "tsx watch ./src/server.ts",
     "test": "vitest run",
     "test:watch": "vitest --watch",
+    "test:watch:e2e": "vitest run --watch --project e2e",
     "test:coverage": "vitest run --coverage"
   },
   "keywords": [],
@@ -20,6 +21,7 @@
     "@types/node": "^25.6.0",
     "@vitest/coverage-v8": "4.1.4",
     "prisma": "^7.7.0",
+    "supertest": "7.2.2",
     "tsx": "^4.21.0",
     "typescript": "^6.0.2",
     "vite-tsconfig-paths": "6.1.1",

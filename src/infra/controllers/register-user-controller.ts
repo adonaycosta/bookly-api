@@ -1,6 +1,7 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { EmailAlreadyExistsError } from "@/use-cases/errors/email-already-exists-error.js";
 import { makeRegisterUseCase } from "@/use-cases/factories/make-register.js";
+import { UserPresenter } from "./presenters/user-presenter.js";
 import { RegisterUserBody } from "./schemas/register-user-schemas.js";
 
 export async function registerUserController(
@@ -19,7 +20,7 @@ export async function registerUserController(
     });
 
     return reply.status(201).send({
-      user,
+      user: UserPresenter.toHTTP(user),
     });
   } catch (error) {
     if (error instanceof EmailAlreadyExistsError) {

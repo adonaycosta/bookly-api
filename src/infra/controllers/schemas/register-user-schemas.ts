@@ -2,7 +2,7 @@ import { z } from "zod";
 
 // Request
 export const registerUserBodySchema = z.object({
-  name: z.string().min(4),
+  name: z.string().trim().min(4),
   password: z.string().min(7),
   email: z.email(),
 });
@@ -11,13 +11,17 @@ export type RegisterUserBody = z.infer<typeof registerUserBodySchema>;
 
 //Responses
 export const successUserSchema = z.object({
-  id: z.uuid(),
-  name: z.string(),
-  email: z.email(),
+  user: z.object({
+    id: z.uuid(),
+    name: z.string(),
+    email: z.email(),
+  }),
 });
 
 export const validationErrorSchema = z.object({
-  error: z.literal("VALIDATION_ERROR"),
+  statusCode: z.number(),
+  code: z.string(),
+  error: z.string(),
   message: z.string(),
 });
 

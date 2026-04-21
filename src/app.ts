@@ -7,6 +7,8 @@ import {
   validatorCompiler,
   ZodTypeProvider,
 } from "fastify-type-provider-zod";
+import z, { ZodError } from "zod";
+import { env } from "./env/index.js";
 import { userRoutes } from "./infra/controllers/routes.js";
 
 export const app = fastify().withTypeProvider<ZodTypeProvider>();
@@ -27,5 +29,7 @@ app.register(fastifySwagger, {
 app.register(scalar, {
   routePrefix: "/docs",
 });
+
+//TODO: SetErrorHandler
 
 app.register(userRoutes);

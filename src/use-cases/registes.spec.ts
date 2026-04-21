@@ -3,6 +3,7 @@ import { InMemoryUsersRepository } from "tests/repositories/in-memory-users-repo
 import { InvalidFormatEmailError } from "@/value-objects/invalid-format-error.js";
 import { EmailAlreadyExistsError } from "./errors/email-already-exists-error.js";
 import { InvalidFormatNameError } from "./errors/invalid-format-name-error.js";
+import { InvalidFormatPasswordError } from "./errors/invalid-format-password-error.js";
 import { RegisterUseCase } from "./register.js";
 
 describe("Register User Use Case", () => {
@@ -76,6 +77,18 @@ describe("Register User Use Case", () => {
     ).rejects.toBeInstanceOf(EmailAlreadyExistsError);
 
     expect(usersRepository.items).toHaveLength(1);
+  });
+
+  it("Should not be able to register with password less 7 characters", async () => {
+    await expect(() =>
+      sut.execute({
+        name: "John Doe",
+        email: "test@email.com",
+        password: "1237",
+      }),
+    ).rejects.toBeInstanceOf(InvalidFormatPasswordError);
+
+    expect(usersRepository.items).toHaveLength(0);
   });
 
   it.each([

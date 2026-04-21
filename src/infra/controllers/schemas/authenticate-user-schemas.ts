@@ -3,7 +3,7 @@ import { z } from "zod";
 // Request Body
 export const authenticateUserBodySchema = z.object({
   email: z.email(),
-  password: z.string(),
+  password: z.string().trim().min(7),
 });
 
 export type AuthenticateUserBody = z.infer<typeof authenticateUserBodySchema>;
@@ -24,7 +24,9 @@ export const unauthorizedError = z.object({
 });
 
 export const validationErrorSchema = z.object({
-  error: z.literal("VALIDATION_ERROR"),
+  statusCode: z.number(),
+  code: z.string(),
+  error: z.string(),
   message: z.string(),
 });
 

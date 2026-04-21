@@ -7,9 +7,8 @@ export async function authenticateUserController(
   request: FastifyRequest<{ Body: AuthenticateUserBody }>,
   reply: FastifyReply,
 ) {
-  const { email, password } = request.body;
-
   try {
+    const { email, password } = request.body;
     const authenticateUseCase = makeAuthenticateUseCase();
 
     const { token } = await authenticateUseCase.execute({
