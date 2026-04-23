@@ -1,3 +1,4 @@
+import { faker } from "@faker-js/faker";
 import { hash } from "bcrypt";
 import { randomUUID } from "crypto";
 import { prisma } from "@/infra/database/prisma.js";
@@ -7,10 +8,10 @@ import { Email } from "@/value-objects/email.js";
 export function makeUser(overrides?: Partial<User>): User {
   return {
     id: randomUUID(),
-    name: "John Doe",
+    name: faker.person.fullName(),
     role: "CUSTOMER",
-    email: new Email("test@email.com"),
-    passwordHash: "1234567-hashed",
+    email: new Email(faker.internet.email()),
+    passwordHash: faker.internet.password(),
     createdAt: new Date(),
     ...overrides,
   };
@@ -32,8 +33,8 @@ export async function makeAndPersistUser(
   const user = await prisma.user.create({
     data: {
       id: overrides?.id ?? randomUUID(),
-      name: overrides?.name ?? "John Doe",
-      email: overrides?.email ?? "john@email.com",
+      name: overrides?.name ?? faker.person.fullName(),
+      email: overrides?.email ?? faker.internet.email(),
       password_hash: passwordHash,
       role: overrides?.role ?? "CUSTOMER",
     },

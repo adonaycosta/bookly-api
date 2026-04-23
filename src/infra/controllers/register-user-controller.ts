@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import { EmailAlreadyExistsError } from "@/use-cases/errors/email-already-exists-error.js";
 import { makeRegisterUseCase } from "@/use-cases/factories/make-register.js";
+import { EmailAlreadyExistsError } from "@/use-cases/user/errors/email-already-exists-error.js";
 import { UserPresenter } from "./presenters/user-presenter.js";
 import { RegisterUserBody } from "./schemas/register-user-schemas.js";
 

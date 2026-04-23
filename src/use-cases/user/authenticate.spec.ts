@@ -2,10 +2,11 @@ import { makeUser } from "tests/factories/make-user.js";
 import { FakeEncrypter } from "tests/repositories/cryptography/fake-encrypt.js";
 import { FakeHasher } from "tests/repositories/cryptography/fake-hasher.js";
 import { InMemoryUsersRepository } from "tests/repositories/in-memory-users-repositoy.js";
+import { Email } from "@/value-objects/email.js";
 import { AuthenticateUseCase } from "./authenticate.js";
 import { InvalidCredentials } from "./errors/invalid-credentials-error.js";
 
-describe("Register User Use Case", () => {
+describe("Authenticate User Use Case", () => {
   let usersRepository: InMemoryUsersRepository;
   let fakeHasher: FakeHasher;
   let fakeJwtEncrypter: FakeEncrypter;
@@ -19,7 +20,10 @@ describe("Register User Use Case", () => {
   });
 
   it("Should be able to authenticate user.", async () => {
-    const user = makeUser();
+    const user = makeUser({
+      email: new Email("test@email.com"),
+      passwordHash: "1234567-hashed",
+    });
 
     usersRepository.create(user);
 

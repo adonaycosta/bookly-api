@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import { InvalidCredentials } from "@/use-cases/errors/invalid-credentials-error.js";
 import { makeAuthenticateUseCase } from "@/use-cases/factories/make-authenticate.js";
+import { InvalidCredentials } from "@/use-cases/user/errors/invalid-credentials-error.js";
 import { AuthenticateUserBody } from "./schemas/authenticate-user-schemas.js";
 
 export async function authenticateUserController(
