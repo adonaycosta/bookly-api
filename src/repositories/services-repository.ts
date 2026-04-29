@@ -23,14 +23,14 @@ export type updateServiceData = {
   durationMinutes?: number;
 };
 
-export type FilterParams = {
+export type ServiceFilterParams = {
   page: number;
 };
 
 export interface ServicesRepository {
   create(service: CreateServiceData): Promise<Service>;
   findById(id: string): Promise<Service | null>;
-  list({ page }: FilterParams): Promise<Service[]>;
+  list({ page }: ServiceFilterParams): Promise<Service[]>;
   update(data: updateServiceData): Promise<Service | null>;
   deactivate(id: string): Promise<Service | null>;
 }

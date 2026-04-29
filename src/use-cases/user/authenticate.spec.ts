@@ -20,7 +20,7 @@ describe("Authenticate User Use Case", () => {
   });
 
   it("Should be able to authenticate user.", async () => {
-    const user = makeUser({
+    const user = await makeUser({
       email: new Email("test@email.com"),
       passwordHash: "1234567-hashed",
     });

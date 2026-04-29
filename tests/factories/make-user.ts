@@ -5,7 +5,7 @@ import { prisma } from "@/infra/database/prisma.js";
 import { Role, User } from "@/repositories/users-repository.js";
 import { Email } from "@/value-objects/email.js";
 
-export function makeUser(overrides?: Partial<User>): User {
+export async function makeUser(overrides?: Partial<User>): Promise<User> {
   return {
     id: randomUUID(),
     name: faker.person.fullName(),

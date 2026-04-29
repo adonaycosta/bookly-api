@@ -1,6 +1,6 @@
 import {
-  FilterParams,
   Service,
+  ServiceFilterParams,
   ServicesRepository,
   updateServiceData,
 } from "@/repositories/services-repository.js";
@@ -61,7 +61,7 @@ export class InMemoryServicesRepository implements ServicesRepository {
     return service;
   }
 
-  async list({ page }: FilterParams) {
+  async list({ page }: ServiceFilterParams) {
     const PAGE_SIZE = 10;
 
     return this.items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
