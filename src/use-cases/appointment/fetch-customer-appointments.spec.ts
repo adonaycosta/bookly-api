@@ -1,5 +1,5 @@
-import { randomUUID } from "node:crypto";
 import { makeAppointment } from "tests/factories/make-appointment.js";
+import { makeManyAppointments } from "tests/factories/make-many-appointments.js";
 import { makeUser } from "tests/factories/make-user.js";
 import { InMemoryAppointmentsRepository } from "tests/repositories/in-memory-appointments-repository.js";
 import { InMemoryUsersRepository } from "tests/repositories/in-memory-users-repositoy.js";
@@ -25,24 +25,22 @@ describe("Fetch Customer Appointments Use Case", () => {
 
     await usersRepository.create(customer);
 
-    const appointment1 = await makeAppointment({
-      customerId: customer.id,
+    await makeManyAppointments({
+      quantity: 2,
+      repository: appointmentsRepository,
+      override: {
+        customerId: customer.id,
+      },
     });
 
-    const appointment2 = await makeAppointment({
-      customerId: customer.id,
+    await makeManyAppointments({
+      quantity: 2,
+      repository: appointmentsRepository,
     });
-    const appointment3 = await makeAppointment({
-      customerId: randomUUID(),
-    });
-
-    await appointmentsRepository.create(appointment1);
-    await appointmentsRepository.create(appointment2);
-    await appointmentsRepository.create(appointment3);
 
     const result = await sut.execute({ customerId: customer.id, page: 1 });
 
-    expect(appointmentsRepository.items).toHaveLength(3);
+    expect(appointmentsRepository.items).toHaveLength(4);
     expect(result.appointments).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ customerId: "1" }),
@@ -58,13 +56,13 @@ describe("Fetch Customer Appointments Use Case", () => {
 
     await usersRepository.create(customer);
 
-    for (let i = 0; i < 13; i++) {
-      const appointment = await makeAppointment({
+    await makeManyAppointments({
+      quantity: 13,
+      repository: appointmentsRepository,
+      override: {
         customerId: customer.id,
-      });
-
-      await appointmentsRepository.create(appointment);
-    }
+      },
+    });
 
     const result = await sut.execute({ customerId: customer.id, page: 2 });
 
@@ -107,14 +105,6 @@ describe("Fetch Customer Appointments Use Case", () => {
     });
 
     await usersRepository.create(customer);
-
-    for (let i = 0; i < 5; i++) {
-      const appointment = await makeAppointment({
-        customerId: customer.id,
-      });
-
-      await appointmentsRepository.create(appointment);
-    }
 
     await expect(() => sut.execute({ customerId: customer.id, page: -5 })).rejects.toBeInstanceOf(
       InvalidPageNumberError,

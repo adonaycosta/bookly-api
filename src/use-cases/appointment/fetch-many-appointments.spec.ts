@@ -1,4 +1,4 @@
-import { makeAppointment } from "tests/factories/make-appointment.js";
+import { makeManyAppointments } from "tests/factories/make-many-appointments.js";
 import { InMemoryAppointmentsRepository } from "tests/repositories/in-memory-appointments-repository.js";
 import { InvalidPageNumberError } from "./errors/invalid-page-number-error.js";
 import { FetchManyAppointmentsUseCase } from "./fetch-many-appointments.js";
@@ -13,11 +13,10 @@ describe("Fetch Many Appointments Use Case", () => {
   });
 
   it("Should be able to fetch all appointments.", async () => {
-    for (let i = 0; i < 5; i++) {
-      const appointment = await makeAppointment();
-
-      await appointmentsRepository.create(appointment);
-    }
+    await makeManyAppointments({
+      quantity: 5,
+      repository: appointmentsRepository,
+    });
 
     const result = await sut.execute({ page: 1 });
 
@@ -25,11 +24,10 @@ describe("Fetch Many Appointments Use Case", () => {
   });
 
   it("Should be able to fetch appointments and paginate result.", async () => {
-    for (let i = 0; i < 13; i++) {
-      const appointment = await makeAppointment({});
-
-      await appointmentsRepository.create(appointment);
-    }
+    await makeManyAppointments({
+      quantity: 13,
+      repository: appointmentsRepository,
+    });
 
     const result = await sut.execute({ page: 2 });
 
@@ -45,11 +43,10 @@ describe("Fetch Many Appointments Use Case", () => {
   });
 
   it("Should return error if page number is invalid.", async () => {
-    for (let i = 0; i < 5; i++) {
-      const appointment = await makeAppointment();
-
-      await appointmentsRepository.create(appointment);
-    }
+    await makeManyAppointments({
+      quantity: 5,
+      repository: appointmentsRepository,
+    });
 
     await expect(() => sut.execute({ page: -8 })).rejects.toBeInstanceOf(InvalidPageNumberError);
   });
