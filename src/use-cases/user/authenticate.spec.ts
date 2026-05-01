@@ -25,7 +25,7 @@ describe("Authenticate User Use Case", () => {
       passwordHash: "1234567-hashed",
     });
 
-    usersRepository.create(user);
+    await usersRepository.create(user);
 
     const result = await sut.execute({
       email: "test@email.com",
@@ -41,15 +41,34 @@ describe("Authenticate User Use Case", () => {
     });
   });
 
-  it.each([
-    ["wrong email", { email: "wrong@email.com" }],
-    ["wrong password", { password: "wrong-password" }],
-  ])("Should not be able to authenticate with %s", async (_, invalidCredentials) => {
+  it("Should not be able to authenticate with wrong email", async () => {
+    const user = await makeUser({
+      email: new Email("test@email.com"),
+      passwordHash: "1234567-hashed",
+    });
+
+    await usersRepository.create(user);
+
+    await expect(() =>
+      sut.execute({
+        email: "wrong@email.com",
+        password: "1234567",
+      }),
+    ).rejects.toBeInstanceOf(InvalidCredentials);
+  });
+
+  it("Should not be able to authenticate with wrong password", async () => {
+    const user = await makeUser({
+      email: new Email("test@email.com"),
+      passwordHash: "1234567-hashed",
+    });
+
+    await usersRepository.create(user);
+
     await expect(() =>
       sut.execute({
         email: "test@email.com",
-        password: "1234567",
-        ...invalidCredentials,
+        password: "wrong-password",
       }),
     ).rejects.toBeInstanceOf(InvalidCredentials);
   });

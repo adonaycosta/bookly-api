@@ -24,8 +24,6 @@ export const unauthorizedError = z.object({
 });
 
 export const validationErrorSchema = z.object({
-  statusCode: z.number(),
-  code: z.string(),
   error: z.string(),
   message: z.string(),
 });

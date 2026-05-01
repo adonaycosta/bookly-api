@@ -8,7 +8,16 @@ export default defineConfig({
     dir: "src",
     coverage: {
       provider: "v8",
-      reporter: ["text", "html"],
+      include: ["src/use-cases/**"],
+      exclude: ["tests/**", "**/factories/**"],
+      reporter: ["text", "html", "json"],
+
+      thresholds: {
+        statements: 90,
+        branches: 85,
+        functions: 90,
+        lines: 90,
+      },
     },
 
     projects: [
