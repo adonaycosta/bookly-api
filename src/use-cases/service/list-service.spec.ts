@@ -1,5 +1,5 @@
 import { makeService } from "tests/factories/make-service.js";
-import { InMemoryServicesRepository } from "tests/repositories/in-memory-services-repostiory.js";
+import { InMemoryServicesRepository } from "tests/repositories/in-memory-services-repository.js";
 import { InvalidPageNumberError } from "../appointment/errors/invalid-page-number-error.js";
 import { ListServicesUseCase } from "./list-services.js";
 

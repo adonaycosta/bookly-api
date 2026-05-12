@@ -1,9 +1,9 @@
 import { makeService } from "tests/factories/make-service.js";
 import { makeUser } from "tests/factories/make-user.js";
 import { InMemoryAppointmentsRepository } from "tests/repositories/in-memory-appointments-repository.js";
-import { InMemoryServicesRepository } from "tests/repositories/in-memory-services-repostiory.js";
+import { InMemoryServicesRepository } from "tests/repositories/in-memory-services-repository.js";
 import { InMemoryStaffRepository } from "tests/repositories/in-memory-staff-repository.js";
-import { InMemoryUsersRepository } from "tests/repositories/in-memory-users-repositoy.js";
+import { InMemoryUsersRepository } from "tests/repositories/in-memory-users-repository.js";
 import { vi } from "vitest";
 import { ServiceNotFoundError } from "../service/errors/service-not-found-error.js";
 import { CreateAppointmentsUseCase } from "./create-appointment.js";

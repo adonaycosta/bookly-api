@@ -2,7 +2,7 @@ import { makeAppointment } from "tests/factories/make-appointment.js";
 import { makeManyAppointments } from "tests/factories/make-many-appointments.js";
 import { makeUser } from "tests/factories/make-user.js";
 import { InMemoryAppointmentsRepository } from "tests/repositories/in-memory-appointments-repository.js";
-import { InMemoryUsersRepository } from "tests/repositories/in-memory-users-repositoy.js";
+import { InMemoryUsersRepository } from "tests/repositories/in-memory-users-repository.js";
 import { CustomerNotFoundError } from "./errors/customer-not-found-error.js";
 import { InvalidPageNumberError } from "./errors/invalid-page-number-error.js";
 import { FetchCustomerAppointmentsUseCase } from "./fetch-customer-appointments.js";

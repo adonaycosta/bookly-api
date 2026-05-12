@@ -33,7 +33,7 @@ export const staffMemberNotFoundErrorSchema = z.object({
 });
 
 export const inactiveServiceErrorSchema = z.object({
-  error: z.literal("INACTIVED_SERVICE"),
+  error: z.literal("INACTIVE_SERVICE"),
   message: z.string(),
 });
 

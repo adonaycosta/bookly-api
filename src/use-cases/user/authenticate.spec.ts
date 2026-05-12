@@ -1,6 +1,6 @@
 import { makeUser } from "tests/factories/make-user.js";
 import { FakeHasher } from "tests/repositories/cryptography/fake-hasher.js";
-import { InMemoryUsersRepository } from "tests/repositories/in-memory-users-repositoy.js";
+import { InMemoryUsersRepository } from "tests/repositories/in-memory-users-repository.js";
 import { Email } from "@/value-objects/email.js";
 import { AuthenticateUseCase } from "./authenticate.js";
 import { InvalidCredentials } from "./errors/invalid-credentials-error.js";

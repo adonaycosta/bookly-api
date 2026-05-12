@@ -115,7 +115,7 @@ describe("Create Appointment(e2e)", () => {
 
     expect(result.status).toBe(422);
     expect(result.body).toEqual({
-      error: "INACTIVED_SERVICE",
+      error: "INACTIVE_SERVICE",
       message: expect.any(String),
     });
   });

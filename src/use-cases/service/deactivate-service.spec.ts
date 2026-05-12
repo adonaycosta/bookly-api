@@ -1,5 +1,5 @@
 import { makeService } from "tests/factories/make-service.js";
-import { InMemoryServicesRepository } from "tests/repositories/in-memory-services-repostiory.js";
+import { InMemoryServicesRepository } from "tests/repositories/in-memory-services-repository.js";
 import { DeactivateServiceUseCase } from "./deactivate-service.js";
 import { ServiceNotFoundError } from "./errors/service-not-found-error.js";
 

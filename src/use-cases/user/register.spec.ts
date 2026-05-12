@@ -1,5 +1,5 @@
 import { FakeHasher } from "tests/repositories/cryptography/fake-hasher.js";
-import { InMemoryUsersRepository } from "tests/repositories/in-memory-users-repositoy.js";
+import { InMemoryUsersRepository } from "tests/repositories/in-memory-users-repository.js";
 import { InvalidFormatEmailError } from "@/value-objects/invalid-format-error.js";
 import { EmailAlreadyExistsError } from "./errors/email-already-exists-error.js";
 import { InvalidFormatNameError } from "./errors/invalid-format-name-error.js";

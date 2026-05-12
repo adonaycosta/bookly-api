@@ -1,4 +1,4 @@
-import { InMemoryServicesRepository } from "tests/repositories/in-memory-services-repostiory.js";
+import { InMemoryServicesRepository } from "tests/repositories/in-memory-services-repository.js";
 import { CreateServiceUseCase } from "./create-service.js";
 import { InvalidServicePriceError } from "./errors/invalid-price-error.js";
 import { InvalidServiceDurationError } from "./errors/invalid-service-duration-error.js";

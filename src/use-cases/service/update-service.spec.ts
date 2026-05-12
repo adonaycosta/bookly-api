@@ -1,5 +1,5 @@
 import { makeService } from "tests/factories/make-service.js";
-import { InMemoryServicesRepository } from "tests/repositories/in-memory-services-repostiory.js";
+import { InMemoryServicesRepository } from "tests/repositories/in-memory-services-repository.js";
 import { InvalidServicePriceError } from "./errors/invalid-price-error.js";
 import { InvalidServiceDurationError } from "./errors/invalid-service-duration-error.js";
 import { InvalidServiceNameError } from "./errors/invalid-service-name-error.js";
