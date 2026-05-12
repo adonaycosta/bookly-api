@@ -1,5 +1,5 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import { makeAuthenticateUseCase } from "@/use-cases/factories/make-authenticate.js";
+import { makeAuthenticateUseCase } from "@/use-cases/factories/user/make-authenticate.js";
 import { AuthenticateUserBody } from "./schemas/authenticate-user-schemas.js";
 
 export async function authenticateUserController(
@@ -9,10 +9,18 @@ export async function authenticateUserController(
   const { email, password } = request.body;
   const authenticateUseCase = makeAuthenticateUseCase();
 
-  const { token } = await authenticateUseCase.execute({
+  const { userId, role } = await authenticateUseCase.execute({
     email,
     password,
   });
+
+  const token = await reply.jwtSign(
+    { role },
+    {
+      sub: userId,
+      expiresIn: "1d",
+    },
+  );
 
   return reply.status(200).send({
     token,

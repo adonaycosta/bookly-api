@@ -1,4 +1,4 @@
-import { FastifyTypedInstance } from "@/types.js";
+import { FastifyTypedInstance } from "@/@types/types.js";
 import { authenticateUserController } from "./authenticate-user-controller.js";
 import { registerUserController } from "./register-user-controller.js";
 import {
@@ -12,7 +12,7 @@ export function userRoutes(app: FastifyTypedInstance) {
     "/user",
     {
       schema: {
-        description: "Create new user.",
+        description: "Create User.",
         tags: ["users"],
         body: registerUserBodySchema,
         response: registerUserResponses,

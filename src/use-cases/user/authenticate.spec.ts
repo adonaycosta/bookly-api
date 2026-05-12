@@ -1,5 +1,4 @@
 import { makeUser } from "tests/factories/make-user.js";
-import { FakeEncrypter } from "tests/repositories/cryptography/fake-encrypt.js";
 import { FakeHasher } from "tests/repositories/cryptography/fake-hasher.js";
 import { InMemoryUsersRepository } from "tests/repositories/in-memory-users-repositoy.js";
 import { Email } from "@/value-objects/email.js";
@@ -9,14 +8,12 @@ import { InvalidCredentials } from "./errors/invalid-credentials-error.js";
 describe("Authenticate User Use Case", () => {
   let usersRepository: InMemoryUsersRepository;
   let fakeHasher: FakeHasher;
-  let fakeJwtEncrypter: FakeEncrypter;
   let sut: AuthenticateUseCase;
 
   beforeEach(() => {
     usersRepository = new InMemoryUsersRepository();
     fakeHasher = new FakeHasher();
-    fakeJwtEncrypter = new FakeEncrypter();
-    sut = new AuthenticateUseCase(usersRepository, fakeHasher, fakeJwtEncrypter);
+    sut = new AuthenticateUseCase(usersRepository, fakeHasher);
   });
 
   it("Should be able to authenticate user.", async () => {
@@ -32,11 +29,8 @@ describe("Authenticate User Use Case", () => {
       password: "1234567",
     });
 
-    // FakeEncrypter returns the token as a string, so we parse it to inspect the original payload.
-    const payload = JSON.parse(result.token);
-
-    expect(payload).toEqual({
-      sub: user.id,
+    expect(result).toEqual({
+      userId: expect.any(String),
       role: "CUSTOMER",
     });
   });

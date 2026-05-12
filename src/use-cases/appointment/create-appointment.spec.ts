@@ -38,6 +38,9 @@ describe("Create Appointment Use Case", () => {
   });
 
   it("Should be able to create new Appointment.", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime("2026-05-10T10:00:00Z");
+
     const customer = await makeUser();
 
     const staffMember = await makeUser({
@@ -57,7 +60,7 @@ describe("Create Appointment Use Case", () => {
       customerId: customer.id,
       serviceId: service.id,
       staffId: staffMember.id,
-      startAt: new Date("2026-05-10T10:00:00"),
+      startAt: new Date("2026-05-10T10:00:00Z"),
     });
 
     expect(appointmentsRepository.items).toHaveLength(1);
@@ -65,6 +68,9 @@ describe("Create Appointment Use Case", () => {
   });
 
   it("Should allow scheduling when previous appointment is CANCELLED.", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime("2026-05-10T10:00:00Z");
+
     const customer = await makeUser();
 
     const staffMember = await makeUser({
@@ -84,7 +90,7 @@ describe("Create Appointment Use Case", () => {
       customerId: customer.id,
       serviceId: service.id,
       staffId: staffMember.id,
-      startAt: new Date("2026-05-10T10:00:00"),
+      startAt: new Date("2026-05-10T11:00:00Z"),
     });
 
     appointmentsRepository.items[0].status = "CANCELLED";
@@ -93,7 +99,7 @@ describe("Create Appointment Use Case", () => {
       customerId: customer.id,
       serviceId: service.id,
       staffId: staffMember.id,
-      startAt: new Date("2026-05-10T10:00:00"),
+      startAt: new Date("2026-05-10T11:00:00Z"),
     });
 
     expect(appointmentsRepository.items).toHaveLength(2);
@@ -102,6 +108,9 @@ describe("Create Appointment Use Case", () => {
   });
 
   it("Should be able to create new Appointment in same time, but different days.", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime("2026-05-08T10:00:00Z");
+
     const customer = await makeUser();
 
     const staffMember = await makeUser({
@@ -121,20 +130,23 @@ describe("Create Appointment Use Case", () => {
       customerId: customer.id,
       serviceId: service.id,
       staffId: staffMember.id,
-      startAt: new Date("2026-05-10T10:00:00"),
+      startAt: new Date("2026-05-10T10:00:00Z"),
     });
 
     await sut.execute({
       customerId: customer.id,
       serviceId: service.id,
       staffId: staffMember.id,
-      startAt: new Date("2026-05-11T10:00:00"),
+      startAt: new Date("2026-05-11T10:00:00Z"),
     });
 
     expect(appointmentsRepository.items).toHaveLength(2);
   });
 
   it("Should allow appointment when starts exactly after previous ends.", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime("2026-05-10T10:00:00Z");
+
     const customer = await makeUser();
 
     const staffMember = await makeUser({
@@ -154,20 +166,23 @@ describe("Create Appointment Use Case", () => {
       customerId: customer.id,
       serviceId: service.id,
       staffId: staffMember.id,
-      startAt: new Date("2026-05-10T10:00:00"),
+      startAt: new Date("2026-05-10T11:00:00Z"),
     });
 
     await sut.execute({
       customerId: customer.id,
       serviceId: service.id,
       staffId: staffMember.id,
-      startAt: new Date("2026-05-10T10:45:00"),
+      startAt: new Date("2026-05-10T11:45:00Z"),
     });
 
     expect(appointmentsRepository.items).toHaveLength(2);
   });
 
   it("Should be able to create new Appointment in same time, but different staff members.", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime("2026-05-10T10:00:00Z");
+
     const customer = await makeUser();
 
     const staffMember1 = await makeUser({
@@ -194,14 +209,14 @@ describe("Create Appointment Use Case", () => {
       customerId: customer.id,
       serviceId: service.id,
       staffId: staffMember1.id,
-      startAt: new Date("2026-05-10T10:00:00"),
+      startAt: new Date("2026-05-10T11:00:00Z"),
     });
 
     await sut.execute({
       customerId: customer.id,
       serviceId: service.id,
       staffId: staffMember2.id,
-      startAt: new Date("2026-05-10T10:00:00"),
+      startAt: new Date("2026-05-10T11:00:00Z"),
     });
 
     expect(appointmentsRepository.items).toHaveLength(2);
@@ -238,6 +253,9 @@ describe("Create Appointment Use Case", () => {
   });
 
   it("Should not be able to create new Appointment if time slot is already booked.", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime("2026-05-10T10:00:00Z");
+
     const customer = await makeUser();
 
     const staffMember = await makeUser({
@@ -257,7 +275,7 @@ describe("Create Appointment Use Case", () => {
       customerId: customer.id,
       serviceId: service.id,
       staffId: staffMember.id,
-      startAt: new Date("2026-05-10T10:00:00"),
+      startAt: new Date("2026-05-10T11:00:00"),
     });
 
     await expect(() =>
@@ -265,7 +283,7 @@ describe("Create Appointment Use Case", () => {
         customerId: customer.id,
         serviceId: service.id,
         staffId: staffMember.id,
-        startAt: new Date("2026-05-10T10:25:00"),
+        startAt: new Date("2026-05-10T11:25:00"),
       }),
     ).rejects.toBeInstanceOf(AppointmentConflictError);
 
@@ -317,6 +335,9 @@ describe("Create Appointment Use Case", () => {
   });
 
   it("Should not be able to create new Appointment if service not found.", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime("2026-05-10T10:00:00Z");
+
     const customer = await makeUser();
 
     const staffMember = await makeUser({
@@ -337,6 +358,9 @@ describe("Create Appointment Use Case", () => {
   });
 
   it("Should not be able to create new Appointment if service is inactive.", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime("2026-05-10T10:00:00Z");
+
     const customer = await makeUser();
 
     const staffMember = await makeUser({

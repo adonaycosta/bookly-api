@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import {
   Appointment,
-  AppointmentsCreateDate,
+  AppointmentsCreateData,
   AppointmentsRepository,
 } from "@/repositories/appointments-repository.js";
 import { ServicesRepository } from "@/repositories/services-repository.js";
@@ -75,7 +75,7 @@ export class CreateAppointmentsUseCase {
       throw new AppointmentConflictError();
     }
 
-    const appointmentData: AppointmentsCreateDate = {
+    const appointmentData: AppointmentsCreateData = {
       id: randomUUID(),
       staffId: staffMember.id,
       customerId: customer.id,

@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import { makeRegisterUseCase } from "@/use-cases/factories/make-register.js";
-import { UserPresenter } from "./presenters/user-presenter.js";
+import { makeRegisterUseCase } from "@/use-cases/factories/user/make-register.js";
+import { UserPresenter } from "../../presenters/user-presenter.js";
 import { RegisterUserBody } from "./schemas/register-user-schemas.js";
 
 export async function registerUserController(

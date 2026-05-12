@@ -1,5 +1,6 @@
 import { makeService } from "tests/factories/make-service.js";
 import { InMemoryServicesRepository } from "tests/repositories/in-memory-services-repostiory.js";
+import { InvalidPageNumberError } from "../appointment/errors/invalid-page-number-error.js";
 import { ListServicesUseCase } from "./list-services.js";
 
 describe("List Services Use Case", () => {
@@ -50,5 +51,9 @@ describe("List Services Use Case", () => {
         expect.objectContaining({ id: "12" }),
       ]),
     );
+  });
+
+  it("Should return error if page number is invalid.", async () => {
+    await expect(() => sut.execute({ page: -8 })).rejects.toBeInstanceOf(InvalidPageNumberError);
   });
 });

@@ -1,3 +1,4 @@
+import fastifyJwt from "@fastify/jwt";
 import { fastifySwagger } from "@fastify/swagger";
 import scalar from "@scalar/fastify-api-reference";
 import { fastify } from "fastify";
@@ -7,9 +8,12 @@ import {
   validatorCompiler,
   ZodTypeProvider,
 } from "fastify-type-provider-zod";
+import { isFastifyValidationError } from "./@types/fastify-type-error.js";
 import { AppError } from "./app-error.js";
-import { isFastifyValidationError } from "./fastify-type-error.js";
-import { userRoutes } from "./infra/controllers/routes.js";
+import { env } from "./env/index.js";
+import { appointmentsRoutes } from "./infra/controllers/appointments/appointments-routes.js";
+import { serviceRoutes } from "./infra/controllers/services/services-routes.js";
+import { userRoutes } from "./infra/controllers/user/user-routes.js";
 
 export const app = fastify().withTypeProvider<ZodTypeProvider>();
 
@@ -28,6 +32,10 @@ app.register(fastifySwagger, {
 
 app.register(scalar, {
   routePrefix: "/docs",
+});
+
+app.register(fastifyJwt, {
+  secret: env.JWT_SECRET,
 });
 
 app.setErrorHandler((error, _request, reply) => {
@@ -54,3 +62,5 @@ app.setErrorHandler((error, _request, reply) => {
 });
 
 app.register(userRoutes);
+app.register(serviceRoutes);
+app.register(appointmentsRoutes);

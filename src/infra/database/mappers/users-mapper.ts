@@ -1,5 +1,5 @@
 import { Prisma, User as PrismaUser } from "@prisma/client";
-import { CreateUserData, User } from "@/repositories/users-repository.js";
+import { CreateUserData, User as DomainUser } from "@/repositories/users-repository.js";
 import { Email } from "@/value-objects/email.js";
 
 export class UsersMapper {
@@ -13,7 +13,7 @@ export class UsersMapper {
     };
   }
 
-  static toDomain(user: PrismaUser): User {
+  static toDomain(user: PrismaUser): DomainUser {
     return {
       id: user.id,
       name: user.name,

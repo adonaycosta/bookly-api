@@ -30,6 +30,7 @@ describe("Cancel Appointment Use Case", () => {
     const appointment = await makeAppointment({
       id: "1",
       startAt: new Date("2026-05-10T13:00:00Z"),
+      customerId: "1",
       ...correctlyStatus,
     });
 
@@ -37,6 +38,7 @@ describe("Cancel Appointment Use Case", () => {
 
     await sut.execute({
       id: appointment.id,
+      customerId: "1",
     });
 
     expect(appointmentsRepository.items[0].status).toBe("CANCELLED");
@@ -47,6 +49,7 @@ describe("Cancel Appointment Use Case", () => {
     await expect(() =>
       sut.execute({
         id: "non-exist",
+        customerId: "1",
       }),
     ).rejects.toBeInstanceOf(AppointmentNotFoundError);
   });
@@ -58,6 +61,7 @@ describe("Cancel Appointment Use Case", () => {
 
     const appointment = await makeAppointment({
       id: "1",
+      customerId: "1",
       startAt: new Date("2026-05-10T12:00:00Z"),
     });
 
@@ -66,10 +70,11 @@ describe("Cancel Appointment Use Case", () => {
     await expect(() =>
       sut.execute({
         id: appointment.id,
+        customerId: "1",
       }),
     ).rejects.toBeInstanceOf(LateCancellationError);
 
-    expect(appointmentsRepository.items[0].updatedAt).toBeUndefined();
+    expect(appointmentsRepository.items[0].updatedAt).toBeNull();
   });
 
   it.each([
@@ -85,6 +90,7 @@ describe("Cancel Appointment Use Case", () => {
 
     const appointment = await makeAppointment({
       id: "1",
+      customerId: "1",
       startAt: new Date("2026-05-10T13:00:00Z"),
       ...invalidStatus,
     });
@@ -94,9 +100,10 @@ describe("Cancel Appointment Use Case", () => {
     await expect(() =>
       sut.execute({
         id: appointment.id,
+        customerId: "1",
       }),
     ).rejects.toBeInstanceOf(AppointmentCannotBeCancelledError);
 
-    expect(appointmentsRepository.items[0].updatedAt).toBeUndefined();
+    expect(appointmentsRepository.items[0].updatedAt).toBeNull();
   });
 });

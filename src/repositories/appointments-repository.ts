@@ -1,4 +1,4 @@
-export type AppointmentsCreateDate = {
+export type AppointmentsCreateData = {
   id: string;
   customerId: string;
   staffId: string;
@@ -17,7 +17,7 @@ export type Appointment = {
   durationMinutes: number;
   status: AppointmentStatus;
   createdAt: Date;
-  updatedAt?: Date;
+  updatedAt: Date | null;
 };
 
 export type AppointmentStatus =
@@ -35,7 +35,7 @@ export type AppointmentsFilterParams = {
 };
 
 export interface AppointmentsRepository {
-  create(appointment: AppointmentsCreateDate): Promise<Appointment>;
+  create(appointment: AppointmentsCreateData): Promise<Appointment>;
   findConflict(
     staffId: string,
     startAt: Date,

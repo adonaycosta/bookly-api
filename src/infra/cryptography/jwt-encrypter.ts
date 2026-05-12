@@ -1,13 +1,12 @@
-import jwt from "jsonwebtoken";
-import { env } from "@/env/index.js";
+import { FastifyInstance } from "fastify";
 import { Encrypter } from "@/repositories/cryptography/encrypter.js";
 
-export class JwtEncrypter implements Encrypter {
+export class FastifyJwtEncrypter implements Encrypter {
+  constructor(private app: FastifyInstance) {}
+
   async encrypt(payload: Record<string, unknown>): Promise<string> {
-    const token = jwt.sign(payload, env.JWT_SECRET, {
+    return this.app.jwt.sign(payload, {
       expiresIn: "1d",
     });
-
-    return token;
   }
 }

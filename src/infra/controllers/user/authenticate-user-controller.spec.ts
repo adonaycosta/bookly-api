@@ -1,7 +1,7 @@
 import request from "supertest";
 import { makeAndPersistUser } from "tests/factories/make-user.js";
 import { app } from "@/app.js";
-import { prisma } from "../database/prisma.js";
+import { prisma } from "../../database/prisma.js";
 
 describe("Register User(e2e)", () => {
   beforeAll(async () => {

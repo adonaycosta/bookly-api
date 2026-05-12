@@ -1,6 +1,5 @@
-import { FakeEncrypter } from "tests/repositories/cryptography/fake-encrypt.js";
 import { FakeHasher } from "tests/repositories/cryptography/fake-hasher.js";
-import { UsersRepository } from "@/repositories/users-repository.js";
+import { Role, UsersRepository } from "@/repositories/users-repository.js";
 import { InvalidCredentials } from "./errors/invalid-credentials-error.js";
 
 export type AuthenticateUseCaseRequest = {
@@ -8,14 +7,14 @@ export type AuthenticateUseCaseRequest = {
   password: string;
 };
 export type AuthenticateUseCaseResponse = {
-  token: string;
+  userId: string;
+  role: Role;
 };
 
 export class AuthenticateUseCase {
   constructor(
     private usersRepository: UsersRepository,
     private fakeHasher: FakeHasher,
-    private jwtEncrypter: FakeEncrypter,
   ) {}
 
   async execute({
@@ -34,13 +33,9 @@ export class AuthenticateUseCase {
       throw new InvalidCredentials();
     }
 
-    const token = await this.jwtEncrypter.encrypt({
-      sub: user.id,
-      role: user.role,
-    });
-
     return {
-      token,
+      userId: user.id,
+      role: user.role,
     };
   }
 }

@@ -1,3 +1,4 @@
+import { ForbiddenError } from "@/infra/middlewares/errors/forbidden-error.js";
 import { Appointment, AppointmentsRepository } from "@/repositories/appointments-repository.js";
 import { AppointmentCannotBeCancelledError } from "./errors/appointment-cannot-be-cancelled-error .js";
 import { AppointmentNotFoundError } from "./errors/appointment-not-found-error.js";
@@ -5,6 +6,7 @@ import { LateCancellationError } from "./errors/late-cancelation-error.js";
 
 export type CancelAppointmentUseCaseRequest = {
   id: string;
+  customerId: string;
 };
 
 export type CancelAppointmentUseCaseResponse = {
@@ -16,11 +18,16 @@ export class CancelAppointmentUseCase {
 
   async execute({
     id,
+    customerId,
   }: CancelAppointmentUseCaseRequest): Promise<CancelAppointmentUseCaseResponse> {
     const appointment = await this.appointmentsRepository.findById(id);
 
     if (!appointment) {
       throw new AppointmentNotFoundError();
+    }
+
+    if (appointment.customerId !== customerId) {
+      throw new ForbiddenError();
     }
 
     if (appointment.status !== "PENDING" && appointment.status !== "CONFIRMED") {

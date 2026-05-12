@@ -43,11 +43,6 @@ describe("Fetch Many Appointments Use Case", () => {
   });
 
   it("Should return error if page number is invalid.", async () => {
-    await makeManyAppointments({
-      quantity: 5,
-      repository: appointmentsRepository,
-    });
-
     await expect(() => sut.execute({ page: -8 })).rejects.toBeInstanceOf(InvalidPageNumberError);
   });
 });
